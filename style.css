@@ -1,0 +1,483 @@
+/* ========================================
+   BHI 503 Final Project
+   My Visit Preparation Tool
+   John Ronnie N. Hernandez
+   ======================================== */
+
+
+/* 1. General Webpage Styling */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 0;
+    background-color: #F5F7FA;
+    color: #24313C;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* 2. Website Header */
+
+header {
+    background-color: #17365D;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+header h1 {
+    font-size: 2.4rem;
+    margin: 10px 0 15px;
+}
+
+header p {
+    max-width: 750px;
+    margin: 10px auto;
+}
+
+header a {
+    display: inline-block;
+    color: white;
+    margin-top: 15px;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+
+/* 3. Navigation Menu */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: white;
+    padding: 15px;
+    border-bottom: 1px solid #DBE2E8;
+}
+
+nav a {
+    color: #17365D;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+nav a:hover {
+    background-color: #E4EDF5;
+    text-decoration: underline;
+}
+
+
+/* 4. Main Content Layout */
+
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+
+/* 5. Content Sections */
+
+section {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid #DBE2E8;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+}
+
+section h2 {
+    color: #17365D;
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+section h3 {
+    color: #17365D;
+    font-size: 1.15rem;
+}
+
+section p {
+    margin: 10px 0 15px;
+}
+
+
+/* 6. Introduction and Disclaimer */
+
+#introduction {
+    border-left: 5px solid #317A72;
+}
+
+#introduction p:last-child {
+    font-weight: bold;
+}
+
+
+/* 7. Labels and Input Fields */
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+select,
+input[type="text"],
+textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #24313C;
+    background-color: white;
+    border: 1px solid #707A85;
+    border-radius: 6px;
+}
+
+select {
+    max-width: 500px;
+    min-height: 48px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input[type="text"] {
+    min-height: 48px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #626D78;
+}
+
+
+/* 8. Buttons */
+
+button {
+    background-color: #17365D;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    border: 2px solid #17365D;
+    border-radius: 6px;
+    padding: 12px 20px;
+    min-height: 48px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #244B76;
+    border-color: #244B76;
+}
+
+#resetForm {
+    background-color: white;
+    color: #17365D;
+    border: 2px solid #17365D;
+}
+
+#resetForm:hover {
+    background-color: #E4EDF5;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+
+/* 9. Appointment Tips */
+
+#selectionStatus {
+    color: #475569;
+    font-weight: bold;
+}
+
+#result {
+    padding: 12px;
+    background-color: #EDF3F8;
+    border-left: 4px solid #17365D;
+    border-radius: 4px;
+}
+
+#tipsList {
+    padding-left: 25px;
+}
+
+#tipsList li {
+    margin-bottom: 12px;
+}
+
+
+/* 10. Appointment Preparation Checklist */
+
+.checklist {
+    margin: 20px 0;
+}
+
+.checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    margin: 10px 0;
+    background-color: #F5F7FA;
+    border: 1px solid #DBE2E8;
+    border-radius: 6px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.checklist label:hover {
+    background-color: #EDF3F8;
+}
+
+.prep-check {
+    width: 20px;
+    height: 20px;
+    margin: 3px 0 0;
+    flex-shrink: 0;
+    accent-color: #317A72;
+    cursor: pointer;
+}
+
+
+/* 11. Preparation Progress Bar */
+
+progress {
+    display: block;
+    width: 100%;
+    height: 18px;
+    margin: 10px 0;
+    accent-color: #317A72;
+}
+
+#progressText {
+    color: #17365D;
+    font-weight: bold;
+}
+
+
+/* 12. Patient Questionnaire */
+
+#patientForm label {
+    margin-top: 22px;
+}
+
+#formMessage {
+    font-weight: bold;
+    color: #A12626;
+}
+
+#formMessage:empty {
+    display: none;
+}
+
+
+/* 13. Patient Visit Summary */
+
+#patient-summary {
+    background-color: #F0F7F5;
+    border: 2px solid #317A72;
+}
+
+#summaryContent {
+    background-color: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 8px;
+    border: 1px solid #CDDCD8;
+}
+
+#summaryContent h3 {
+    margin-bottom: 5px;
+    color: #17365D;
+}
+
+#summaryContent p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #DBE2E8;
+}
+
+#summaryContent p:last-child {
+    border-bottom: none;
+}
+
+
+/* 14. Website Footer */
+
+footer {
+    background-color: #17365D;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+footer h2 {
+    font-size: 1.3rem;
+}
+
+footer p {
+    max-width: 750px;
+    margin: 12px auto;
+}
+
+footer a {
+    color: white;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+
+/* 15. Accessibility and Keyboard Navigation */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #B45309;
+    outline-offset: 3px;
+}
+
+header a:focus-visible,
+footer a:focus-visible {
+    outline-color: #FFFFFF;
+}
+
+
+/* 16. Mobile Responsive Design */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    header {
+        padding: 30px 15px;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    nav a {
+        text-align: center;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    section {
+        padding: 20px;
+        margin-bottom: 18px;
+    }
+
+    section h2 {
+        font-size: 1.3rem;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    #summaryContent {
+        padding: 15px;
+    }
+}
+
+
+/* 17. Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* 18. Print Styling for Patient Summary */
+
+@media print {
+
+    body {
+        background-color: white;
+        color: black;
+        font-size: 12pt;
+    }
+
+    header,
+    nav,
+    footer,
+    main > section:not(#patient-summary),
+    button {
+        display: none !important;
+    }
+
+    main {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    #patient-summary {
+        background-color: white;
+        border: none;
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    #summaryContent {
+        border: none;
+        padding: 0;
+    }
+
+    #summaryContent h3 {
+        break-after: avoid;
+    }
+
+}

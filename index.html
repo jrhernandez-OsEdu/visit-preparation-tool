@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="An interactive educational tool to help patients prepare for medical appointments and organize their concerns.">
+	<title>My Visit Preparation Tool</title>
+	<link rel="stylesheet" href="style.css">
+	<script src="script.js" defer></script>
+</head>
+
+<body>
+	<!-- Website Header -->
+	<header>
+		<p>A Guide to a Better Doctor's Visit</p>
+		<h1>My Visit Preparation Tool</h1>
+		<p>Organize your concerns, prepare important questions,
+			and make the most of your next medical appointment.</p>
+		<a href="https://betterconsultation.wordpress.com/">Return to Main Website</a>
+	</header>
+
+	<!-- Navigation Menu -->
+	<nav aria-label="Main navigation">
+		<a href="#appointment-tips">Appointment Tips</a>
+		<a href="#preparation-checklist">Preparation Checklist</a>
+		<a href="#patient-questionnaire">Patient Questionnaire</a>
+	</nav>
+
+	<main>
+		<!-- Educational and Privacy Disclaimer -->
+		<section id="introduction">
+			<h2>Welcome</h2>
+			<p>This interactive tool is designed to help patients and caregivers prepare for medical consultations and communicate their concerns more effectively.</p>
+			<p>This is an educational prototype for a university project. Please use fictional information only. Do not enter names, medical record numbers, or other confidential information.</p>
+			<p>This tool does not provide medical advice, diagnoses, or emergency assistance.</p>
+		</section>
+
+		<!-- Section 1: Interactive Appointment Tips -->
+		<section id="appointment-tips">
+			<h2>1. Explore Your Doctor's Visit</h2>
+			<p>Select a stage of your doctor's visit to explore helpful preparation tips.</p>
+			<label for="visitStage">Choose a Stage of Your Doctor's Visit:</label>
+			<select id="visitStage">
+				<option value="">-- Select a stage --</option>
+				<option value="before">Before the Appointment</option>
+				<option value="during">During the Appointment</option>
+				<option value="after">After the Appointment</option>
+			</select>
+			<p id="selectionStatus" aria-live="polite">No stage selected yet.</p>
+			<button type="button" id="showTips">Show Tips</button>
+			<h3>Helpful Tips</h3>
+			<p id="result" aria-live="polite">Your tips will appear here.</p>
+			<ul id="tipsList" hidden>
+				<li id="tip1"></li>
+				<li id="tip2"></li>
+				<li id="tip3"></li>
+				<li id="tip4"></li>
+			</ul>
+		</section>
+
+		<!-- Section 2: Appointment Preparation Checklist -->
+		<section id="preparation-checklist">
+			<h2>2. Appointment Preparation Checklist</h2>
+			<p>Check each item as you complete your appointment preparations.</p>
+			<div class="checklist">
+				<label><input type="checkbox" class="prep-check"> Prepare a list of my current medications.</label>
+				<label><input type="checkbox" class="prep-check"> Organize relevant medical records or test results.</label>
+				<label><input type="checkbox" class="prep-check"> Write down my main health concerns.</label>
+				<label><input type="checkbox" class="prep-check"> Prepare questions for my healthcare provider.</label>
+			</div>
+			<label for="checklistProgress">Preparation Progress</label>
+			<progress id="checklistProgress" value="0" max="4">0 of 4 completed</progress>
+			<p id="progressText" aria-live="polite">0 of 4 items completed (0%).</p>
+		</section>
+
+		<!-- Section 3: Patient Questionnaire -->
+		<section id="patient-questionnaire">
+			<h2>3. Organize Your Health Concerns</h2>
+			<p>Use the questions below to organize what you would like to discuss during your visit. Only fictional information should be entered.</p>
+			<div id="patientForm">
+				<label for="mainConcern">What is your main concern? (Required)</label>
+				<textarea id="mainConcern" rows="3" placeholder="Describe your primary concern." required></textarea>
+
+				<label for="symptomOnset">When did you first notice this concern?</label>
+				<input type="text" id="symptomOnset" placeholder="Example: Two weeks ago">
+
+				<label for="additionalConcerns">Do you have any other concerns?</label>
+				<textarea id="additionalConcerns" rows="3" placeholder="Describe any additional concerns."></textarea>
+
+				<label for="dailyImpact">How does this affect your daily activities?</label>
+				<textarea id="dailyImpact" rows="3" placeholder="Describe how your concern affects your routine."></textarea>
+
+				<label for="visitPriority">What is the most important thing you want to accomplish during your visit?</label>
+				<textarea id="visitPriority" rows="3" placeholder="Describe your priority for the appointment."></textarea>
+
+				<label for="doctorQuestions">What questions would you like to ask your healthcare provider?</label>
+				<textarea id="doctorQuestions" rows="4" placeholder="Write your questions here."></textarea>
+
+				<p id="formMessage" role="status"></p>
+				<div class="button-group">
+					<button type="button" id="generateSummary">Generate Summary</button>
+					<button type="button" id="resetForm">Reset Tool</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 4: Patient Visit Summary -->
+		<section id="patient-summary" hidden>
+			<h2>4. My Appointment Summary</h2>
+			<p>Review your responses before sharing them with a healthcare professional.</p>
+			<div id="summaryContent">
+				<h3>Primary Concern</h3>
+				<p id="summaryConcern"></p>
+				<h3>Reported Onset</h3>
+				<p id="summaryOnset"></p>
+				<h3>Additional Concerns</h3>
+				<p id="summaryAdditional"></p>
+				<h3>Impact on Daily Activities</h3>
+				<p id="summaryImpact"></p>
+				<h3>Priority for the Appointment</h3>
+				<p id="summaryPriority"></p>
+				<h3>Questions for the Healthcare Provider</h3>
+				<p id="summaryQuestions"></p>
+				<h3>Appointment Preparation</h3>
+				<p id="summaryChecklist"></p>
+			</div>
+			<p>This summary contains self-reported information. It is not a diagnosis or a verified medical record.</p>
+			<button type="button" id="printSummary">Print Summary</button>
+		</section>
+	</main>
+
+	<!-- Website Footer -->
+	<footer>
+		<h2>Educational Resources</h2>
+		<p>Visit our main website to explore additional healthcare resources and educational articles.</p>
+		<a href="https://betterconsultation.wordpress.com/">A Guide to a Better Doctor's Visit</a>
+		<p>Developed by John Ronnie N. Hernandez</p>
+		<p>BHI 503: eHealth Systems | State University of New York at Oswego</p>
+		<p>Fall 2026 Final Project</p>
+	</footer>
+</body>
+
+</html>
